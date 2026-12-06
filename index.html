@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanders Value Partners Prospectus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: a bound prospectus. Each section is a letter-proportioned sheet on a parchment desk,
+   alternating parchment and forest grounds, one brass accent per sheet. Prints one sheet per page. */
+:root{
+  --forest-900:#102219; --forest-700:#1E3B2E; --forest-500:#2F5A44; --forest-300:#6F8E7C;
+  --sage-200:#C9D6CB; --parchment-100:#F4EFE3; --parchment-200:#E9E1CF; --parchment-300:#D6CBB3;
+  --brass-500:#B8945A; --brass-700:#7D612F; --brass-200:#D9C9A0;
+  --ink:#1C1A16; --ink-muted:#5E5A50; --desk:#DDD3BE;
+  --display:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --body:Figtree,"Helvetica Neue",Arial,sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
+.book{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+/* ---------- sheet ---------- */
+.sheet{position:relative;background:var(--parchment-100);color:var(--ink);min-height:1120px;display:flex;flex-direction:column;
+  padding:56px 64px 40px;box-shadow:0 1px 0 var(--parchment-300);overflow:hidden}
+.sheet.forest{background:var(--forest-900);color:var(--parchment-100)}
+.sheet.forest .eyebrow{color:var(--brass-500)}
+.sheet.forest h1,.sheet.forest h2,.sheet.forest h3{color:var(--parchment-100)}
+.sheet.forest .muted{color:var(--sage-200)}
+.sheet .running{display:flex;justify-content:flex-end;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass-700);margin-bottom:40px}
+.sheet.forest .running{color:var(--brass-500)}
+.sheet .folio{margin-top:auto;padding-top:40px;display:flex;align-items:center;gap:18px}
+.sheet .folio .line{flex:1;height:1px;background:var(--parchment-300)}
+.sheet.forest .folio .line{background:var(--forest-500)}
+.sheet .folio .num{font-size:12px;letter-spacing:.2em;color:var(--brass-700)}
+.sheet.forest .folio .num{color:var(--brass-500)}
+.sheet .content{display:flex;flex-direction:column;gap:28px}
+
+/* ---------- wordmark (live text per brand book) ---------- */
+.wm{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
+.wm .l1{font-family:var(--display);font-weight:600;letter-spacing:.16em;font-size:1em;color:var(--forest-700);padding-left:.16em}
+.wm .l2{font-family:var(--body);font-weight:500;letter-spacing:.3em;font-size:.33em;margin-top:.28em;color:var(--brass-700);padding-left:.3em}
+.wm.rev .l1{color:var(--parchment-100)} .wm.rev .l2{color:var(--brass-500)}
+.wm.sm{font-size:18px} .wm.md{font-size:30px} .wm.lg{font-size:56px}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-700);margin:0 0 14px}
+h1,h2,h3,h4{font-family:var(--display);color:var(--forest-700);margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:60px;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:44px;line-height:1.08;letter-spacing:-.005em}
+h3{font-size:28px;line-height:1.2}
+h4{font-size:22px;line-height:1.25}
+.accent{color:var(--brass-700)} .forest .accent{color:var(--brass-200)}
+.rule{width:48px;height:2px;background:var(--brass-700);margin:18px 0 0}
+.forest .rule{background:var(--brass-500)}
+.lead{font-size:19px;line-height:1.55;max-width:62ch;margin:0}
+p{margin:0}
+.muted{color:var(--ink-muted)}
+.small{font-size:14px;line-height:1.5}
+.measure{max-width:66ch}
+
+/* ---------- blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.card p{font-size:15px;line-height:1.55}
+.forest .card{background:var(--forest-700);border-color:var(--forest-500);color:var(--parchment-100)}
+.card.light{background:var(--parchment-100)}
+.icon{width:44px;height:44px;border-radius:999px;background:var(--forest-700);color:var(--parchment-100);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon.brass{background:var(--brass-700)}
+.icon.sage{background:var(--sage-200);color:var(--forest-700)}
+.icon.cream{background:var(--parchment-100);color:var(--forest-700)}
+.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--forest-700);color:var(--parchment-100);border-radius:8px;padding:34px 36px;display:flex;flex-direction:column;gap:18px}
+.panel h3{color:var(--parchment-100)}
+.panel.cream{background:var(--parchment-200);color:var(--ink);border:1px solid var(--parchment-300)}
+.panel.cream h3{color:var(--forest-700)}
+.quote{border-left:2px solid var(--brass-700);padding:4px 0 4px 22px;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.25;color:var(--forest-700)}
+.forest .quote{border-color:var(--brass-500);color:var(--parchment-100)}
+.quote .accent{color:var(--brass-700)}
+.callout{background:var(--sage-200);border-radius:8px;padding:18px 24px;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.3;color:var(--forest-700)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.list li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;line-height:1.5}
+.list .ck{flex:none;width:24px;height:24px;border-radius:999px;background:var(--parchment-100);color:var(--forest-700);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.list .ck svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.on-cream .list .ck{background:var(--forest-700);color:var(--parchment-100)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.step{display:flex;flex-direction:column;gap:10px}
+.step .n{width:40px;height:40px;border-radius:999px;background:var(--brass-200);color:var(--forest-900);font-family:var(--display);font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center}
+.step h4{color:var(--parchment-100)}
+.step p{font-size:15px;line-height:1.5;color:var(--sage-200)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--brass-700);border:1px solid var(--parchment-300);border-radius:4px;padding:5px 10px;align-self:flex-start}
+.forest .tag,.panel .tag{color:var(--brass-500);border-color:var(--forest-500)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--forest-700);color:var(--parchment-100);font-weight:600;font-size:15px;letter-spacing:.01em;padding:14px 26px;border-radius:4px;text-decoration:none;min-height:44px}
+.btn:hover{background:var(--forest-500)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--forest-500);outline-offset:2px}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.figure-wrap{overflow-x:auto}
+.figure-wrap svg{display:block;max-width:100%;height:auto}
+.dia-text{font-family:var(--body)}
+.dia-serif{font-family:var(--display);font-weight:600}
+
+/* ---------- cover ---------- */
+.cover{padding:64px 64px 48px;min-height:1120px}
+.cover .curves{position:absolute;left:0;right:0;bottom:0;width:100%;height:460px;pointer-events:none}
+.cover .title{margin-top:140px;position:relative;z-index:1}
+.cover>.wm{align-self:flex-start}
+.cover h1{font-size:76px;line-height:1;color:var(--parchment-100)}
+.cover h1 .accent{color:var(--brass-200)}
+.cover .sub{font-size:20px;line-height:1.5;color:var(--sage-200);max-width:30ch;margin-top:28px;font-weight:400}
+.cover .seal{position:absolute;right:64px;top:64px;width:84px;height:84px}
+.cover .mark{position:absolute;left:-20px;bottom:-120px;width:420px;height:560px;opacity:.07;pointer-events:none}
+.cover .foot{margin-top:auto;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-500)}
+
+/* ---------- specific sections ---------- */
+.pressures .card h4{font-family:var(--body);font-weight:600;font-size:16px;color:var(--forest-700)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid var(--parchment-300)}
+.compare .col{padding:28px 28px 32px;display:flex;flex-direction:column;gap:16px}
+.compare .col.usual{background:var(--parchment-200)}
+.compare .col.built{background:var(--forest-700);color:var(--parchment-100)}
+.compare .col h4{font-family:var(--body);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--brass-700)}
+.compare .col.built h4{color:var(--brass-500)}
+.compare ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0}
+.compare ol li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--parchment-300);font-size:15px;line-height:1.45}
+.compare .built ol li{border-color:var(--forest-500)}
+.compare ol li .n{font-family:var(--display);font-weight:600;font-size:22px;line-height:1;color:var(--brass-700)}
+.compare .built ol li .n{color:var(--brass-200)}
+.compare .result{margin-top:auto;padding:14px 16px;border-radius:6px;font-family:var(--display);font-weight:600;font-size:21px;line-height:1.25}
+.compare .usual .result{background:var(--parchment-100);color:var(--forest-700)}
+.compare .built .result{background:var(--forest-900);color:var(--brass-200)}
+
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.track{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:20px 18px 22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.track .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-700);font-weight:500}
+.track h4{font-size:21px;line-height:1.15}
+.track p{font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.track:not(:last-child)::after{content:"";position:absolute;right:-14px;top:40px;width:14px;border-top:1px dashed var(--forest-300)}
+
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pillar{display:flex;gap:14px;align-items:flex-start;background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:16px 18px}
+.pillar h4{font-family:var(--body);font-weight:600;font-size:15px;color:var(--forest-700);line-height:1.3}
+.pillar p{font-size:14px;line-height:1.5;color:var(--ink-muted);margin-top:4px}
+
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.profile{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.profile .says{font-family:var(--display);font-weight:600;font-style:italic;font-size:23px;line-height:1.3;color:var(--forest-700)}
+.profile p{font-size:15px;line-height:1.5}
+.profile .goto{margin-top:auto;padding-top:10px;border-top:1px solid var(--parchment-300);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-700);font-weight:500}
+
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.seat{background:var(--forest-700);border:1px solid var(--forest-500);border-radius:8px;padding:18px 16px;color:var(--parchment-100);display:flex;flex-direction:column;gap:6px}
+.seat .abbr{font-family:var(--display);font-weight:600;font-size:34px;line-height:1;color:var(--brass-200)}
+.seat .role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-200)}
+.seat p{font-size:13.5px;line-height:1.45;color:var(--parchment-100);margin-top:6px}
+
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.principle{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.principle .dot{flex:none;width:8px;height:8px;border-radius:999px;background:var(--brass-700);margin-top:9px}
+
+.cta{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:34px 36px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.cta h3{font-size:30px}
+.cta .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}
+.cta .ghost{display:inline-flex;align-items:center;min-height:44px;padding:13px 22px;border:1px solid var(--forest-700);border-radius:4px;color:var(--forest-700);font-weight:600;font-size:15px;text-decoration:none}
+.ghost:hover{background:var(--parchment-100)}
+.tagline{text-align:center;font-family:var(--display);font-weight:600;font-size:40px;color:var(--forest-700);margin-top:24px}
+.tagline .accent{color:var(--brass-700)}
+
+.back{align-items:center;justify-content:center;text-align:center;padding:64px}
+.back .curves{position:absolute;left:0;right:0;bottom:0;width:100%;height:440px;pointer-events:none}
+.back .lock{display:flex;align-items:center;gap:28px;position:relative;z-index:1}
+.back .lock .bar{width:1px;height:64px;background:var(--brass-500)}
+.back .lock .tg{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.2;color:var(--parchment-100);text-align:left}
+.back .copy{position:absolute;bottom:40px;left:0;right:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-500)}
+.back .disc{position:absolute;bottom:68px;left:64px;right:64px;font-size:12px;line-height:1.5;color:var(--sage-200)}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  body{padding-block:16px}
+  .sheet,.cover{padding:36px 22px 28px;min-height:0}
+  .sheet .running{margin-bottom:26px}
+  h1{font-size:42px}.cover h1{font-size:46px} h2{font-size:34px} h3{font-size:24px}
+  .quote{font-size:22px}
+  .grid2,.grid3,.grid4,.pillars,.profiles,.principles,.compare,.steps{grid-template-columns:1fr}
+  .tracks,.seats{grid-template-columns:1fr 1fr}
+  .track:not(:last-child)::after{display:none}
+  .cover .curves{height:300px}
+  .cover .title{margin-top:80px}
+  .cover .seal{width:60px;height:60px;top:36px;right:22px}
+  .back{padding:48px 22px}
+  .back .lock{flex-direction:column;gap:16px}
+  .back .lock .bar{width:64px;height:1px}
+  .back .lock .tg{text-align:center}
+  .back .disc{position:static;margin-top:40px}
+  .back .copy{position:static;margin-top:18px}
+  .callout{font-size:20px}
+  .panel{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff;padding:0}
+  .book{gap:0;max-width:none}
+  .sheet{min-height:11in;height:11in;width:8.5in;break-after:page;box-shadow:none;padding:.6in .7in .45in}
+  .cover{padding:.7in}
+  .sheet.forest,.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* ---------- reworked sections (Nov 2026 model) ---------- */
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.center{text-align:center;align-items:center}
+.center .rule{margin-left:auto;margin-right:auto}
+.center .lead{margin-left:auto;margin-right:auto}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.split.flip{grid-template-columns:.95fr 1.05fr}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card h4{font-family:var(--body);font-weight:600;font-size:16.5px;line-height:1.3;color:var(--forest-700)}
+.forest .card h4{color:var(--parchment-100)}
+.forest .card p{color:var(--sage-200)}
+.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--brass-700);margin:0}
+.forest .label,.panel .label{color:var(--brass-500)}
+
+/* track record bars */
+.bars{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.bar-row{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center}
+.bar-row .when{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.1;color:var(--forest-700)}
+.bar-row .track-bg{position:relative;height:40px;border-radius:6px;background:var(--parchment-100);border:1px solid var(--parchment-300);overflow:hidden}
+.bar-row .fill{position:absolute;inset:0 auto 0 0;border-radius:5px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.bar-row .fill.a{width:22%;background:var(--parchment-300);color:var(--ink)}
+.bar-row .fill.b{width:56%;background:var(--sage-200);color:var(--forest-900)}
+.bar-row .fill.c{width:100%;background:var(--forest-700);color:var(--parchment-100)}
+.bar-row .note{position:absolute;top:0;bottom:0;left:calc(22% + 14px);display:flex;align-items:center;font-size:14px;color:var(--ink-muted)}
+
+/* four-step flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}
+.fstep{position:relative;background:var(--forest-700);border:1px solid var(--forest-500);border-radius:8px;padding:22px 18px 22px;display:flex;flex-direction:column;gap:12px}
+.fstep .top{display:flex;align-items:center;justify-content:space-between}
+.fstep .n{font-family:var(--display);font-weight:600;font-size:40px;line-height:1;color:var(--brass-200)}
+.fstep h4{color:var(--parchment-100);font-size:23px;line-height:1.15}
+.fstep p{font-size:14.5px;line-height:1.5;color:var(--sage-200)}
+.fstep .tag{margin-top:auto}
+.fstep:not(:last-child)::after{content:"";position:absolute;right:-11px;top:38px;width:8px;height:8px;border-top:1.5px solid var(--brass-500);border-right:1.5px solid var(--brass-500);transform:rotate(45deg)}
+.fstep.focus{background:var(--parchment-100);border-color:var(--brass-500)}
+.fstep.focus h4{color:var(--forest-700)} .fstep.focus p{color:var(--ink)} .fstep.focus .n{color:var(--brass-700)}
+.fstep.focus .tag{color:var(--brass-700);border-color:var(--parchment-300)}
+.aside{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--forest-500);border-radius:8px;padding:22px 24px}
+.aside h4{color:var(--parchment-100);font-size:22px}
+.aside p{font-size:15px;line-height:1.55;color:var(--sage-200);margin-top:6px}
+
+/* consultation */
+.leave{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.leave .panel{gap:16px;padding:30px 30px}
+.panel .list .ck{background:var(--parchment-100);color:var(--forest-700)}
+.note-card{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.note-card h4{font-family:var(--body);font-weight:600;font-size:16px;color:var(--forest-700)}
+.note-card p{font-size:14.5px;line-height:1.5;color:var(--ink-muted);margin-top:4px}
+
+/* hub + capabilities */
+.hub{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cap{background:var(--forest-700);color:var(--parchment-100);border-radius:8px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.cap .ico{color:var(--brass-200)}
+.cap h4{font-size:20px;line-height:1.15;color:var(--parchment-100)}
+.cap p{font-size:13.5px;line-height:1.45;color:var(--sage-200)}
+
+/* benchmarks */
+.chart{background:var(--parchment-100);border-radius:8px;padding:22px 22px 14px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap-line{font-size:12.5px;color:var(--ink-muted);margin-top:6px}
+.pillar{align-items:center}
+.pillar.dark{background:var(--forest-700);border-color:var(--forest-500)}
+.pillar.dark h4{color:var(--parchment-100)} .pillar.dark p{color:var(--sage-200)}
+
+/* three paths */
+.branch{display:block;width:100%;height:auto;margin-bottom:-12px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.path{min-height:350px;background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:26px 22px 26px;display:flex;flex-direction:column;gap:14px}
+.path .k{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--brass-700)}
+.path h3{font-size:27px;line-height:1.12}
+.path p{font-size:15px;line-height:1.55}
+.path.us{background:var(--forest-700);border-color:var(--forest-700);color:var(--parchment-100)}
+.path.us h3{color:var(--parchment-100)} .path.us .k{color:var(--brass-200)} .path.us p{color:var(--sage-200)}
+.seal-sm{width:44px;height:44px;flex:none}
+
+/* owners */
+.forest .profile{background:var(--forest-700);border-color:var(--forest-500)}
+.forest .profile .says{color:var(--brass-200)}
+.forest .profile p{color:var(--parchment-100)}
+.profiles.three{grid-template-columns:repeat(3,1fr)}
+.forest .principle{color:var(--parchment-100)}
+.forest .principle .dot{background:var(--brass-500)}
+.forest .principle .ico{color:var(--brass-200);flex:none;margin-top:1px}
+
+/* questions */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qa{background:var(--parchment-200);border:1px solid var(--parchment-300);border-radius:8px;padding:20px 22px}
+.qa h4{font-size:22px;line-height:1.2}
+.qa p{font-size:15px;line-height:1.55;margin-top:8px}
+.cta .fine{font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
+.cta .fine a{color:var(--forest-700);font-weight:600}
+
+@media (max-width:760px){
+  .split,.split.flip,.leave,.faq,.paths,.profiles.three{grid-template-columns:1fr}
+  .flow,.caps{grid-template-columns:1fr 1fr}
+  .fstep:not(:last-child)::after{display:none}
+  .branch{display:none}
+  .path{min-height:0}
+  .cover .foot{margin-top:36px}
+  .hub{max-width:340px}
+  .bar-row{grid-template-columns:1fr;gap:6px}
+  .bar-row .fill,.bar-row .note{font-size:12.5px}
+  .bars{padding:20px 18px}
+  .tagline{font-size:30px}
+}
+@media print{
+  /* lay each sheet out at its screen size, then scale it to a letter page */
+  .book{align-items:flex-start}
+  .sheet{width:900px;height:1164px;min-height:0;padding:56px 64px 40px;zoom:.9066;overflow:hidden}
+  .cover{padding:64px 64px 48px}
+  .back{padding:64px}
+}
+
+
+/* ---------- Dec 2026 refresh: white sheets, white tiles, photography ---------- */
+:root{--white:#FFFFFF;--desk:#E9E4D8}
+.sheet{background:var(--white)}
+.card,.bars,.track,.pillar,.profile,.note-card,.cta,.panel.cream{background:var(--parchment-100)}
+.compare .col.usual{background:var(--parchment-100)}
+.compare .usual .result{background:var(--white);border:1px solid var(--parchment-300)}
+.callout{background:var(--parchment-100);border:1px solid var(--parchment-300);border-left:3px solid var(--brass-500)}
+/* white tiles on green sheets */
+.forest .card,.forest .profile{background:var(--white);border-color:var(--white);color:var(--ink)}
+.forest .card h4{color:var(--forest-700)} .forest .card p{color:var(--ink-muted)}
+.forest .profile .says{color:var(--forest-700)} .forest .profile p{color:var(--ink)}
+.forest .profile .goto{color:var(--brass-700);border-color:var(--parchment-300)}
+.path:not(.us),.qa{background:var(--parchment-100)}
+.sheet.forest .card h3,.sheet.forest .profile h3{color:var(--forest-700)}
+.forest .card .tag{color:var(--brass-700);border-color:var(--parchment-300)}
+/* photography */
+.review-photo img{object-position:center 55%}
+.or-pair{position:relative}.or-pair .or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:46px;height:46px;border-radius:50%;background:var(--brass-500);color:var(--forest-900);border:3px solid var(--forest-700);display:grid;place-items:center;font:600 13px/1 Figtree,sans-serif;letter-spacing:.08em}
+.paths-photo img{object-position:center 22%}
+.photo{margin:0;border-radius:8px;overflow:hidden;background:var(--parchment-200);position:relative}
+.photo img{display:block;width:100%;height:230px;object-fit:cover}
+.photo.tall img{height:300px}
+.photo figcaption{position:absolute;left:0;bottom:0;background:var(--white);color:var(--forest-700);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:8px 14px;border-top-right-radius:6px}
+.forest .photo{background:var(--forest-700)}
+.photo-split{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.photo-split .photo img{height:250px}
+@media (max-width:760px){.photo-split{grid-template-columns:1fr}.photo img,.photo.tall img,.photo-split .photo img{height:200px}}
+@media print{.photo img{height:1.35in}.photo-split .photo img{height:1.6in}.sheet:has(.photo) .content{gap:18px}.sheet:has(.photo) .running{margin-bottom:24px}.sheet:has(.photo) .folio{padding-top:18px}.paths-photo img{height:1.9in}.review-photo img{height:1.8in}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="s-glyph" d="M16.4 -51.8Q16.4 -47.9 18.4 -45.05Q20.4 -42.2 23.55 -39.9Q26.7 -37.6 30.2 -35.4Q34 -33.1 37.45 -30.5Q40.9 -27.9 43.15 -24.55Q45.4 -21.2 45.4 -16.4Q45.4 -11.2 42.7 -7.25Q40 -3.3 35.25 -1.05Q30.5 1.2 24.1 1.2Q21.4 1.2 18.45 0.7Q15.5 0.2 12.95 -0.7Q10.4 -1.6 8.8 -2.6Q8.4 -2.9 8.15 -3.3Q7.9 -3.7 7.8 -4.5L7.2 -19.6Q7.1 -20.1 7.65 -20.15Q8.2 -20.2 8.3 -19.8Q9.5 -16.8 11.15 -13.45Q12.8 -10.1 15 -7.3Q17.2 -4.5 20.05 -2.75Q22.9 -1 26.6 -1Q29.2 -1 31.5 -1.9Q33.8 -2.8 35.3 -5.05Q36.8 -7.3 36.8 -11.2Q36.8 -15.9 34.65 -19.25Q32.5 -22.6 29.2 -25.1Q25.9 -27.6 22.3 -29.8Q18.8 -32.1 15.6 -34.5Q12.4 -36.9 10.35 -40.05Q8.3 -43.2 8.3 -47.7Q8.3 -53.2 11.3 -56.7Q14.3 -60.2 18.95 -61.9Q23.6 -63.6 28.5 -63.6Q31.8 -63.6 35.2 -63Q38.6 -62.4 41 -61.3Q41.9 -61 42.2 -60.5Q42.5 -60 42.5 -59.4L42.7 -45.9Q42.7 -45.5 42.25 -45.4Q41.8 -45.3 41.6 -45.6Q41.1 -47.1 40.1 -49.75Q39.1 -52.4 37.3 -55.1Q35.5 -57.8 32.8 -59.7Q30.1 -61.6 26.2 -61.6Q23.2 -61.6 21 -60.4Q18.8 -59.2 17.6 -57.05Q16.4 -54.9 16.4 -51.8Z"/>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.5c3 0 5.5 2 5.5 5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3"/><path d="M16.5 6.5l3 3"/><path d="M14 9l2.5 2.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M3 12v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5"/><path d="M19 10.5c1.2.4 2 1.1 2 1.9v5c0 1.4-2.7 2.5-6 2.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 12h6"/><path d="M10 12c3 0 3-5 6-5h4"/><path d="M10 12c3 0 3 5 6 5h4"/><path d="M18 4l3 3-3 3"/><path d="M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h5a2 2 0 012 2v15a1.5 1.5 0 00-1.5-1.5H3V5z"/><path d="M21 5a2 2 0 00-2-2h-5a2 2 0 00-2 2v15a1.5 1.5 0 011.5-1.5H21V5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 006 6l1.5-2 4.5 1.5v3A2.5 2.5 0 0118.5 20 15.5 15.5 0 014 5.5A2.5 2.5 0 016.5 3z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.700 6.300a1 1 0 000 1.400l1.600 1.600a1 1 0 001.400 0l3.770-3.770a6 6 0 01-7.940 7.940l-6.910 6.910a2.120 2.120 0 01-3-3l6.910-6.910a6 6 0 017.940-7.940l-3.760 3.760z"/></symbol>
+    <symbol id="i-signpost" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M12 5h7l2 2.5-2 2.5h-7z"/><path d="M12 12H5l-2 2.5L5 17h7z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.800 7.200L6.200 15.800"/><path d="M13.200 7.200l4.600 8.600"/><path d="M7.5 18h9"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4 2.5 4H5"/></symbol>
+    <symbol id="i-roller" viewBox="0 0 24 24"><rect x="3" y="3.5" width="14" height="5.5" rx="1"/><path d="M17 6h3.5v5.5H12V15"/><rect x="10.5" y="15" width="3" height="6" rx="1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.600-6.5 10-6.5S22 12 22 12s-3.600 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+    <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6.5a3 3 0 006 0L5 7z"/><path d="M19 7l-3 6.5a3 3 0 006 0L19 7z"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h3l8 4.5v-13L6 10H3z"/><path d="M17.5 9a4.5 4.5 0 010 6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 12h.01"/><path d="M12 12h.01"/><path d="M15.5 12h.01"/><path d="M8.5 16h.01"/><path d="M12 16h.01"/><path d="M15.5 16h.01"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3"/><path d="M12 18.5v3"/><path d="M2.5 12h3"/><path d="M18.5 12h3"/><path d="M5.300 5.300l2.100 2.100"/><path d="M16.600 16.600l2.100 2.100"/><path d="M5.300 18.700l2.100-2.100"/><path d="M16.600 7.400l2.100-2.100"/></symbol>
+  </defs>
+</svg>
+<div class="book">
+
+<section class="sheet forest cover" aria-label="Cover">
+  <span class="wm rev md" aria-label="Sanders Value Partners"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span>
+  <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="#102219"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#F4EFE3" stroke-width="1"/>
+    <g transform="translate(27.4 76.8) scale(0.86)"><use href="#s-glyph" fill="#B8945A"/></g>
+  </svg>
+  <svg class="curves" id="cover-curves" viewBox="0 0 720 520" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="title">
+    <div class="rule" style="margin:0 0 28px"></div>
+    <h1>The Growth<br>&amp; <span class="accent">Exit</span><br>Prospectus</h1>
+    <p class="sub">How we get an established business ready for its best next chapter, and what your consultation covers.</p>
+  </div>
+  <div class="foot"><span>Confidential. Prepared for business owners.</span><span>2026</span></div>
+</section>
+
+<section class="sheet on-cream">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div>
+      <p class="eyebrow">Why preparation comes first</p>
+      <h2>Get it ready<br><span class="accent">before it goes to market.</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="photo-split"><p class="lead">Nobody lists a house without fixing it up first. A business works the same way. Some preparation before it goes to market changes who shows up, what they see and what they are willing to pay.</p><figure class="photo "><img src="img/paperwork.jpg" alt="A business owner reading through paperwork at his desk" loading="lazy"></figure></div>
+    <div class="grid3">
+      <div class="card"><span class="icon"><svg aria-hidden="true"><use href="#i-eye"/></svg></span><h4>Buyers look for risk</h4><p>Owner dependence, messy books and uneven earnings all show up in the offer.</p></div>
+      <div class="card"><span class="icon brass"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><h4>A good quarter proves little</h4><p>Buyers and lenders look back over years. Anyone can run a business well for three months.</p></div>
+      <div class="card"><span class="icon"><svg aria-hidden="true"><use href="#i-trend"/></svg></span><h4>Consistency earns the price</h4><p>Steady results lower the risk a buyer sees. Lower risk supports a higher price.</p></div>
+    </div>
+    <div class="bars" role="img" aria-label="How much track record counts: three months proves little, twelve months is a good start, two to three years is what buyers and lenders want to see.">
+      <p class="label">How much track record counts</p>
+      <div class="bar-row"><span class="when">3 months</span><div class="track-bg"><span class="fill a"></span><span class="note">Anyone can have a good quarter</span></div></div>
+      <div class="bar-row"><span class="when">12 months</span><div class="track-bg"><span class="fill b">A good start</span></div></div>
+      <div class="bar-row"><span class="when">2 to 3 years</span><div class="track-bg"><span class="fill c">What buyers and lenders want to see</span></div></div>
+    </div>
+    <div class="callout">Many listed businesses never sell. Preparation is the part most owners skip.</div>
+  </div>
+  <div class="folio"><span class="wm sm"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">02</span></div>
+</section>
+
+<section class="sheet on-cream">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div class="stack center" style="gap:0">
+      <p class="eyebrow">The difference</p>
+      <h2>Two ways this usually goes</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead center" style="text-align:center">Professional buyers follow a playbook on every company they look at. Owners are rarely shown it. We run that playbook with you, on the business you already own.</p>
+    <figure class="photo review-photo"><img src="img/review-table.jpg" alt="Two people at a table going through printed financial documents" loading="lazy"></figure>
+    <div class="compare">
+      <div class="col usual">
+        <h4>The usual way</h4>
+        <ol>
+          <li><span class="n">1</span><span>Decide to sell, often because something forced the decision.</span></li>
+          <li><span class="n">2</span><span>List the business as it stands today.</span></li>
+          <li><span class="n">3</span><span>Buyers find the risks: owner dependence, messy books, flat growth.</span></li>
+          <li><span class="n">4</span><span>Each risk becomes a lower offer or a deal that falls apart.</span></li>
+          <li><span class="n">5</span><span>Take less than the business could have been worth, or stay stuck.</span></li>
+        </ol>
+        <div class="result">The market sets your number.</div>
+      </div>
+      <div class="col built">
+        <h4>Prepared first</h4>
+        <ol>
+          <li><span class="n">1</span><span>Start with a short call about where you stand.</span></li>
+          <li><span class="n">2</span><span>Get a full review of the business and its gaps.</span></li>
+          <li><span class="n">3</span><span>Fix what buyers discount while there is still time.</span></li>
+          <li><span class="n">4</span><span>Reach agreed benchmarks with one team doing the work.</span></li>
+          <li><span class="n">5</span><span>Keep it, sell it or sell to us, from a position of strength.</span></li>
+        </ol>
+        <div class="result">You choose what happens next.</div>
+      </div>
+    </div>
+    <div class="quote">Preparation pays <span class="accent">even on a short timeline.</span></div>
+  </div>
+  <div class="folio"><span class="wm sm"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">03</span></div>
+</section>
+
+<section class="sheet forest">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps.<br><span class="accent">One point of contact.</span></h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead muted">Every owner follows the same simple path. Everything starts with a conversation, and nothing is decided for you along the way.</p>
+    <div class="flow">
+      <div class="fstep"><div class="top"><span class="n">1</span><span class="icon cream"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></div><h4>Intro call</h4><p>A short conversation about where you stand and what you want.</p><span class="tag">Free · 30 minutes</span></div>
+      <div class="fstep focus"><div class="top"><span class="n">2</span><span class="icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span></div><h4>Consultation</h4><p>A full review of the business, its gaps and the benchmarks worth reaching.</p><span class="tag">Paid · One time</span></div>
+      <div class="fstep"><div class="top"><span class="n">3</span><span class="icon cream"><svg aria-hidden="true"><use href="#i-tool"/></svg></span></div><h4>Build to benchmarks</h4><p>We run the work with our specialists. You deal with one firm.</p><span class="tag">Ongoing</span></div>
+      <div class="fstep"><div class="top"><span class="n">4</span><span class="icon cream"><svg aria-hidden="true"><use href="#i-signpost"/></svg></span></div><h4>Decide what comes next</h4><p>Keep and grow, sell through our broker network, or sell to us.</p><span class="tag">Your call</span></div>
+    </div>
+    <p class="small muted">The pages that follow walk through steps two, three and four.</p>
+    <div class="aside">
+      <span class="icon brass"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+      <div><h4>Earlier in the journey?</h4><p>Our owner community gives you tools, calculators and templates to work with at your own pace. Whenever the time is right, it leads to the same intro call.</p></div>
+    </div>
+    <div class="quote">Every path starts <span class="accent">with one conversation.</span></div>
+  </div>
+  <div class="folio"><span class="wm sm rev"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">04</span></div>
+</section>
+
+<section class="sheet on-cream">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div>
+      <p class="eyebrow">Step two</p>
+      <h2>Your consultation</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="photo-split"><p class="lead">To build the right plan we need to see the whole business. The consultation is a paid, one-time review that shows where you stand today and what would make the company worth more.</p><figure class="photo "><img src="img/documents.jpg" alt="Two people at a table working through printed documents" loading="lazy"></figure></div>
+    <p class="label">What we review</p>
+    <div class="grid3">
+      <div class="card"><span class="icon"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><h4>Strengths, weaknesses, opportunities and threats</h4><p>A plain read on the business, the way a buyer or a lender would see it.</p></div>
+      <div class="card"><span class="icon brass"><svg aria-hidden="true"><use href="#i-file"/></svg></span><h4>Financial clean&#8209;up blueprint</h4><p>What to tidy in the books so the numbers hold up when someone checks them.</p></div>
+      <div class="card"><span class="icon"><svg aria-hidden="true"><use href="#i-droplet"/></svg></span><h4>Value leaks audit</h4><p>Where the business is losing value today, and which fixes to make first.</p></div>
+    </div>
+    <div class="leave">
+      <div class="panel">
+        <p class="label">What you leave with</p>
+        <ul class="list">
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>A clear picture of where the business stands today</span></li>
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>The gaps a buyer would find, in plain words</span></li>
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Benchmarks to reach before you sell or decide</span></li>
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>A proposal for working together, built on your numbers</span></li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="note-card"><span class="icon sage"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><h4>Selling soon?</h4><p>The consultation becomes a prepare-to-sell review: what to look out for and what to put in order before a broker is involved.</p></div></div>
+        <div class="note-card"><span class="icon sage"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>Why it is paid</h4><p>A real review takes real work. The fee keeps both sides serious, and it is quoted before anything is scheduled.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span class="wm sm"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">05</span></div>
+</section>
+
+<section class="sheet on-cream">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div class="split flip">
+      <div class="stack" style="gap:22px">
+        <div>
+          <p class="eyebrow">Step three</p>
+          <h2>One point of contact for everything.</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="lead">We run the plan and bring in the accounting, legal, finance, marketing and brokerage specialists it calls for. You deal with one firm and keep your focus on the business.</p>
+        <ul class="list">
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>One firm accountable for the plan</span></li>
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Specialists brought in as needed</span></li>
+          <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>You keep running the business</span></li>
+        </ul>
+      </div>
+      <div><svg class="hub" viewBox="0 0 420 420" role="img" aria-label="Sanders Value Partners at the center as your one point of contact, coordinating accounting, legal, finance, marketing, operations and brokers."><line x1="210" y1="195" x2="210" y2="45" stroke="#B8945A" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="210" cy="45" r="30" fill="#E9E1CF" stroke="#D6CBB3"/><use href="#i-calc" x="199" y="34" width="22" height="22" fill="none" stroke="#1E3B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="93" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3B2E" class="dia-text">Accounting</text><line x1="210" y1="195" x2="340" y2="120" stroke="#B8945A" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="340" cy="120" r="30" fill="#E9E1CF" stroke="#D6CBB3"/><use href="#i-scales" x="329" y="109" width="22" height="22" fill="none" stroke="#1E3B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="340" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3B2E" class="dia-text">Legal</text><line x1="210" y1="195" x2="340" y2="270" stroke="#B8945A" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="340" cy="270" r="30" fill="#E9E1CF" stroke="#D6CBB3"/><use href="#i-megaphone" x="329" y="259" width="22" height="22" fill="none" stroke="#1E3B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="340" y="318" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3B2E" class="dia-text">Marketing</text><line x1="210" y1="195" x2="210" y2="345" stroke="#B8945A" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="210" cy="345" r="30" fill="#E9E1CF" stroke="#D6CBB3"/><use href="#i-briefcase" x="199" y="334" width="22" height="22" fill="none" stroke="#1E3B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="393" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3B2E" class="dia-text">Brokers</text><line x1="210" y1="195" x2="80" y2="270" stroke="#B8945A" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="80" cy="270" r="30" fill="#E9E1CF" stroke="#D6CBB3"/><use href="#i-gear" x="69" y="259" width="22" height="22" fill="none" stroke="#1E3B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="318" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3B2E" class="dia-text">Operations</text><line x1="210" y1="195" x2="80" y2="120" stroke="#B8945A" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="80" cy="120" r="30" fill="#E9E1CF" stroke="#D6CBB3"/><use href="#i-chart" x="69" y="109" width="22" height="22" fill="none" stroke="#1E3B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#1E3B2E" class="dia-text">Finance</text><circle cx="210" cy="195" r="74" fill="#1E3B2E"/><circle cx="210" cy="195" r="67" fill="none" stroke="#B8945A" stroke-width="1"/><text x="210" y="172" text-anchor="middle" font-size="7" letter-spacing="1.3" fill="#D9C9A0" class="dia-text">SANDERS VALUE PARTNERS</text><text x="210" y="198" text-anchor="middle" font-size="24" fill="#F4EFE3" class="dia-serif">One point</text><text x="210" y="224" text-anchor="middle" font-size="24" fill="#F4EFE3" class="dia-serif">of contact</text></svg></div>
+    </div>
+    <div class="stack" style="gap:14px">
+      <p class="label">What the work usually covers</p>
+      <div class="pillars">
+        <div class="pillar"><span class="icon"><svg aria-hidden="true"><use href="#i-file"/></svg></span><div><h4>Clean, defensible financials</h4></div></div>
+        <div class="pillar"><span class="icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><h4>Less dependence on the owner</h4></div></div>
+        <div class="pillar"><span class="icon"><svg aria-hidden="true"><use href="#i-trend"/></svg></span><div><h4>Steady, growing earnings</h4></div></div>
+        <div class="pillar"><span class="icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><div><h4>Documented systems</h4></div></div>
+      </div>
+    </div>
+    <div class="stack" style="gap:14px">
+      <p class="label">What sits behind that one contact</p>
+      <div class="caps">
+        <div class="cap"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg><h4>Brokerage and M&amp;A</h4><p>When you are ready to sell</p></div>
+        <div class="cap"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg><h4>Value acceleration</h4><p>12 to 36 months before</p></div>
+        <div class="cap"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><h4>Fractional leadership</h4><p>Hands inside the business</p></div>
+        <div class="cap"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg><h4>Investment fund</h4><p>Capital alongside the talent</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span class="wm sm"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">06</span></div>
+</section>
+
+<section class="sheet forest">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div>
+      <p class="eyebrow">Step three, continued</p>
+      <h2>Built toward <span class="accent">benchmarks</span></h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead muted">Your plan sets clear benchmarks. The work is aimed at them, and so is most of what we earn.</p>
+    <div class="chart">
+<svg viewBox="0 0 640 270" role="img" aria-label="Illustrative chart: owner's earnings rise above the starting baseline over time, passing three benchmarks. The growth above the baseline is the part that is shared.">
+  <path d="M60,170 C120,170 190,162 250,150 C310,138 370,120 420,100 C470,80 520,65 560,55 C580,50 595,46 610,43 L610,170 Z" fill="#C9D6CB"/>
+  <line x1="60" y1="170" x2="610" y2="170" stroke="#7D612F" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <path d="M60,170 C120,170 190,162 250,150 C310,138 370,120 420,100 C470,80 520,65 560,55 C580,50 595,46 610,43" fill="none" stroke="#1E3B2E" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="60" y1="24" x2="60" y2="228" stroke="#D6CBB3" stroke-width="1.2"/>
+  <line x1="60" y1="228" x2="614" y2="228" stroke="#D6CBB3" stroke-width="1.2"/>
+  <g class="dia-text" font-size="12" fill="#5E5A50">
+    <text x="60" y="250">Start</text><text x="614" y="250" text-anchor="end">Time</text>
+    <text x="72" y="190" fill="#7D612F" font-weight="600">Your baseline</text>
+    <text x="72" y="36">Owner's earnings</text>
+  </g>
+  <g class="dia-serif" font-size="19" fill="#1E3B2E"><text x="470" y="142">Growth above</text><text x="470" y="162">the baseline</text></g>
+  <g>
+    <circle cx="250" cy="150" r="6" fill="#F4EFE3" stroke="#7D612F" stroke-width="2"/><circle cx="420" cy="100" r="6" fill="#F4EFE3" stroke="#7D612F" stroke-width="2"/><circle cx="560" cy="55" r="6" fill="#F4EFE3" stroke="#7D612F" stroke-width="2"/>
+  </g>
+  <g class="dia-text" font-size="11.5" font-weight="600" fill="#7D612F" letter-spacing="1.2">
+    <text x="250" y="132" text-anchor="middle">BENCHMARK 1</text><text x="420" y="82" text-anchor="middle">BENCHMARK 2</text><text x="560" y="37" text-anchor="middle">BENCHMARK 3</text>
+  </g>
+</svg>
+<p class="cap-line">Illustrative. Your baseline, benchmarks and terms are set out in a written agreement after the consultation.</p></div>
+    <div class="grid2 or-pair">
+      <span class="or" aria-hidden="true">OR</span>
+      <div class="card"><span class="tag">How we are paid</span><h3>A monthly fee</h3><p>A fixed amount that covers the team doing the work.</p></div>
+      <div class="card"><span class="tag">How we are paid</span><h3>A share of the growth</h3><p>Earned from growth above your baseline, as benchmarks are met.</p></div>
+    </div>
+    <div class="quote">We do well <span class="accent">when the business does.</span></div>
+  </div>
+  <div class="folio"><span class="wm sm rev"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">07</span></div>
+</section>
+
+<section class="sheet on-cream">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div class="stack center" style="gap:0">
+      <p class="eyebrow">Step four</p>
+      <h2>Three paths forward</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead" style="text-align:center;margin:0 auto">Once the benchmarks are met, the choice is yours. Plenty of owners find that a stronger business is one they would rather keep.</p>
+    <figure class="photo paths-photo"><img src="img/warehouse.jpg" alt="An owner and a team member walking and talking down a warehouse aisle" loading="lazy"></figure>
+    <div>
+      
+<svg class="branch" viewBox="0 0 760 96" aria-hidden="true">
+  <g fill="none" stroke="#B8945A" stroke-width="1.4">
+    <path d="M380 40 C380 70 121 56 121 92"/><path d="M380 40 L380 92"/><path d="M380 40 C380 70 639 56 639 92"/>
+  </g>
+  <rect x="292" y="6" width="176" height="36" rx="18" fill="#1E3B2E"/>
+  <text x="380" y="29" text-anchor="middle" font-size="12" letter-spacing="2" fill="#F4EFE3" class="dia-text" font-weight="600">BENCHMARKS MET</text>
+  <g fill="#B8945A"><circle cx="121" cy="92" r="3.5"/><circle cx="380" cy="92" r="3.5"/><circle cx="639" cy="92" r="3.5"/></g>
+</svg>
+
+      <div class="paths">
+        <div class="path"><span class="k">01</span><span class="icon"><svg aria-hidden="true"><use href="#i-home"/></svg></span><h3>Keep and grow</h3><p>Hold the business for long-term cash flow, with the systems and the team now in place.</p></div>
+        <div class="path"><span class="k">02</span><span class="icon brass"><svg aria-hidden="true"><use href="#i-network"/></svg></span><h3>Sell through our broker network</h3><p>We introduce a prepared business to licensed brokers in our network and stay your point of contact through the sale.</p></div>
+        <div class="path us"><span class="k">03</span><svg class="seal-sm" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#F4EFE3"/><g transform="translate(27.4 76.8) scale(0.86)"><use href="#s-glyph" fill="#7D612F"/></g></svg><h3>Sell to us</h3><p>Where it fits, we can buy the business ourselves, on terms agreed in writing ahead of time.</p></div>
+      </div>
+    </div>
+    <div class="callout">You do not have to choose on day one. Your agreement keeps all three open.</div>
+  </div>
+  <div class="folio"><span class="wm sm"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">08</span></div>
+</section>
+
+<section class="sheet forest">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div>
+      <p class="eyebrow">Who we work with</p>
+      <h2>Built for owners <span class="accent">like you</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="photo-split"><p class="lead muted">We work with established businesses that have real customers, real staff and real earnings. Here is what we hear most often.</p><figure class="photo "><img src="img/owners-cafe.jpg" alt="Four business owners talking over coffee around a table" loading="lazy"></figure></div>
+    <div class="profiles three">
+      <div class="profile"><p class="says">“I'm ready. I just want it done right.”</p><p>You plan to sell soon and want the business in order before a broker sees it.</p></div>
+      <div class="profile"><p class="says">“I'd sell in a few years, for a bigger number.”</p><p>The business is good and could be worth more. You want a team to build that value with you.</p></div>
+      <div class="profile"><p class="says">“Everything still runs through me.”</p><p>You are the bottleneck and you know it. You want a business that runs without you in every decision.</p></div>
+    </div>
+    <div class="panel" style="background:var(--forest-700);gap:22px">
+      <h3>How we work with you</h3>
+      <div class="principles">
+        <div class="principle"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Confidential from the first conversation. We never contact your employees, customers or vendors.</span></div>
+        <div class="principle"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Plain words. If a term needs explaining, we explain it.</span></div>
+        <div class="principle"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>A written plan before any work starts.</span></div>
+        <div class="principle"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span>One point of contact from the first call onward.</span></div>
+        <div class="principle"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span>Progress measured against benchmarks we agree together.</span></div>
+        <div class="principle"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><span>No pressure. The decision stays yours.</span></div>
+      </div>
+    </div>
+    <div class="quote">Your name stays on the door. <span class="accent">Your decision stays yours.</span></div>
+  </div>
+  <div class="folio"><span class="wm sm rev"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">09</span></div>
+</section>
+
+<section class="sheet on-cream">
+  <div class="running">The Growth &amp; Exit Prospectus</div>
+  <div class="content">
+    <div>
+      <p class="eyebrow">Before you decide</p>
+      <h2>Common questions</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="faq">
+      <div class="qa"><h4>Do I have to sell?</h4><p>No. Keeping the business is one of the three paths, and plenty of owners take it.</p></div>
+      <div class="qa"><h4>Is this confidential?</h4><p>Yes. Nobody hears that you are considering a sale unless you decide they should.</p></div>
+      <div class="qa"><h4>Why is the consultation paid?</h4><p>It is real work: a full review of the business and a plan built on your numbers. The fee is quoted before anything is scheduled.</p></div>
+      <div class="qa"><h4>What if I want to sell right away?</h4><p>Then the consultation focuses on getting you ready for a broker: what to look out for and what to put in order first.</p></div>
+    </div>
+    <div class="cta">
+      <span class="tag">Your next step</span>
+      <h3>Ready for your consultation?</h3>
+      <p class="measure">Tell us you would like to move ahead and we will set a time. If we have not spoken yet, start with a free 15-minute intro call.</p>
+      <div class="row">
+        <a class="btn" href="https://sandersvaluepartners.com/#contact" target="_blank" rel="noopener">Request your consultation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="ghost" href="https://api.leadconnectorhq.com/widget/booking/QWscsl4DYJ57086jLFX2" target="_blank" rel="noopener">Book a free intro call</a>
+      </div>
+      <p class="fine">Curious where you stand today? <a href="https://sandersvaluepartners.com/value-range" target="_blank" rel="noopener">Get your business value range</a>. It takes about three minutes. See the calculator note on the back page.</p>
+    </div>
+    <p class="tagline">Prepare first. <span class="accent">Then choose your path.</span></p>
+  </div>
+  <div class="folio"><span class="wm sm"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span><span class="line"></span><span class="num">10</span></div>
+</section>
+
+<section class="sheet forest back" aria-label="Back cover">
+  <svg class="curves" id="back-curves" viewBox="0 0 760 520" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="lock">
+    <span class="wm rev lg"><span class="l1">SANDERS</span><span class="l2">VALUE PARTNERS</span></span>
+    <span class="bar"></span>
+    <span class="tg">Turn your hard work<br>into a stronger exit.</span>
+  </div>
+  <p class="disc">This prospectus is for informational purposes only. It describes how Sanders Value Partners works with business owners. It is not an offer to sell or a solicitation of an offer to buy any security, and it does not guarantee any price, value or outcome. Any sale or purchase is subject to due diligence and definitive agreements.<br><br>Business value range calculator: The figures generated by this calculator are for preliminary informational, educational, and marketing purposes only and do not constitute a formal business appraisal, valuation report, or professional opinion of value under USPAP or any state appraisal governing body. Results are generalized estimates based on aggregate industry multiples and user-provided inputs. A formal, certified valuation requires a comprehensive financial audit and engagement with a licensed specialist.</p>
+  <p class="copy">© 2026 Sanders Value Partners · All rights reserved</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  // Decorative curves: a sheaf of thin lines rising toward the top-right, drawn into the cover SVGs.
+  function draw(id, w, h, mirror){
+    var svg=document.getElementById(id); if(!svg) return;
+    var n=34, out='';
+    for(var i=0;i<n;i++){
+      var t=i/(n-1), y0=h-40-t*120, y1=h-180-t*200, y2=70+t*160, yEnd=30+t*120;
+      var x1=w*(0.2+0.22*t), x2=w*(0.48+0.3*(1-t)), xEnd=w+20;
+      var d='M -20 '+y0.toFixed(1)+' C '+x1.toFixed(1)+' '+y1.toFixed(1)+', '+x2.toFixed(1)+' '+y2.toFixed(1)+', '+xEnd+' '+yEnd.toFixed(1);
+      var brass=(i%7===3);
+      out+='<path d="'+d+'" fill="none" stroke="'+(brass?'#B8945A':'#F4EFE3')+'" stroke-width="'+(brass?1.2:0.8)+'" opacity="'+(brass?0.55:(0.12+t*0.28)).toFixed(2)+'"/>';
+    }
+    svg.innerHTML=out;
+    if(mirror){ svg.style.transform='scaleX(-1)'; }
+  }
+  draw('cover-curves',720,520,false);
+  draw('back-curves',760,520,true);
+})();
+</script>
+
+</body>
+</html>
